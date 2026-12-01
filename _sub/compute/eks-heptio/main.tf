@@ -29,7 +29,7 @@ resource "local_file" "default-configmap" {
   filename = local.path_default_configmap
 }
 
-resource "null_resource" "enable-workers-default" {
+resource "terraform_data" "enable-workers-default" {
   count = length(var.blaster_configmap_s3_bucket) > 0 ? 0 : 1
 
   provisioner "local-exec" {
@@ -42,11 +42,11 @@ resource "null_resource" "enable-workers-default" {
   ]
 }
 
-resource "null_resource" "enable-workers-from-s3" {
+resource "terraform_data" "enable-workers-from-s3" {
   count = length(var.blaster_configmap_s3_bucket) > 0 ? 1 : 0
 
   # Terraform does not seem to re-run script, unless a trigger is defined
-  triggers = {
+  triggers_replace = {
     timestamp = timestamp()
   }
 
@@ -59,4 +59,14 @@ resource "null_resource" "enable-workers-from-s3" {
     local_file.kubeconfig_admin,
     local_file.default-configmap,
   ]
+}
+
+moved {
+  from = null_resource.enable-workers-default
+  to   = terraform_data.enable-workers-default
+}
+
+moved {
+  from = null_resource.enable-workers-from-s3
+  to   = terraform_data.enable-workers-from-s3
 }
