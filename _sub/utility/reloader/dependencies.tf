@@ -1,0 +1,51 @@
+data "github_repository" "main" {
+  full_name = "${var.github_owner}/${var.repo_name}"
+}
+
+locals {
+  deploy_name         = "reloader"
+  default_repo_branch = data.github_repository.main.default_branch
+  repo_branch         = length(var.repo_branch) > 0 ? var.repo_branch : local.default_repo_branch
+  cluster_repo_path   = "clusters/${var.cluster_name}"
+  helm_repo_path      = "platform-apps/${var.cluster_name}/${local.deploy_name}/helm"
+  app_install_name    = "platform-apps-${local.deploy_name}"
+}
+
+locals {
+  app_helm_path = <<YAML
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: ClusterRoleBinding
+metadata:
+  name: cluster-reconciler-${local.deploy_name}
+roleRef:
+  apiGroup: rbac.authorization.k8s.io
+  kind: ClusterRole
+  name: cluster-admin
+subjects:
+- kind: ServiceAccount
+  name: helm-controller
+  namespace: reloader
+---
+apiVersion: kustomize.toolkit.fluxcd.io/v1
+kind: Kustomization
+metadata:
+  name: "${local.app_install_name}-helm"
+  namespace: "flux-system"
+spec:
+  serviceAccountName: kustomize-controller
+  interval: 1m0s
+  sourceRef:
+    kind: GitRepository
+    name: "flux-system"
+  path: "./${local.helm_repo_path}"
+  prune: ${var.prune}
+YAML
+
+  helm_install = <<YAML
+apiVersion: kustomize.config.k8s.io/v1beta1
+kind: Kustomization
+resources:
+  - "${var.gitops_apps_repo_url}/apps/${local.deploy_name}?ref=${var.gitops_apps_repo_ref}"
+YAML
+}

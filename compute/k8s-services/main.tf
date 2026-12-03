@@ -784,3 +784,22 @@ module "kyverno" {
     github = github.fluxcd
   }
 }
+
+# --------------------------------------------------
+# Reloader
+# --------------------------------------------------
+
+module "reloader" {
+  source               = "../../_sub/utility/reloader"
+  cluster_name         = var.eks_cluster_name
+  github_owner         = var.fluxcd_bootstrap_repo_owner
+  repo_name            = var.fluxcd_bootstrap_repo_name
+  repo_branch          = var.fluxcd_bootstrap_repo_branch
+  gitops_apps_repo_url = local.fluxcd_apps_repo_url
+  gitops_apps_repo_ref = local.gitops_apps_repo_ref
+  prune                = var.fluxcd_prune
+
+  providers = {
+    github = github.fluxcd
+  }
+}
