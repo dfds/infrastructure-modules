@@ -1,27 +1,32 @@
----
 apiVersion: rbac.authorization.k8s.io/v1
 kind: ClusterRoleBinding
 metadata:
-  name: cluster-reconciler-${local.deploy_name}
+  name: cluster-reconciler-${deploy_name}
+
 roleRef:
   apiGroup: rbac.authorization.k8s.io
   kind: ClusterRole
   name: cluster-admin
+
 subjects:
-- kind: ServiceAccount
-  name: helm-controller
-  namespace: reloader
+  - kind: ServiceAccount
+    name: helm-controller
+    namespace: reloader
+
 ---
 apiVersion: kustomize.toolkit.fluxcd.io/v1
 kind: Kustomization
 metadata:
-  name: "${local.app_install_name}-helm"
-  namespace: "flux-system"
+  name: "${app_install_name}-helm"
+  namespace: flux-system
+
 spec:
   serviceAccountName: kustomize-controller
   interval: 1h
+
   sourceRef:
     kind: GitRepository
-    name: "flux-system"
-  path: "./${local.helm_repo_path}"
+    name: flux-system
+
+  path: "./${helm_repo_path}"
   prune: true

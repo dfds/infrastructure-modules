@@ -10,8 +10,3 @@ locals {
   helm_repo_path      = "platform-apps/${var.cluster_name}/${local.deploy_name}"
   app_install_name    = "platform-apps-${local.deploy_name}"
 }
-
-locals {
-  app_helm_path = "${path.module}/values/app-helm.yaml"
-  helm_install = "${path.module}/values/helm-install.yaml"
-}
