@@ -1,7 +1,6 @@
 package main
 
 import (
-	"fmt"
 	"strings"
 	"testing"
 	"time"
@@ -14,7 +13,6 @@ func isGrafanaK8sMonitoringNotInstalled(t *testing.T) bool {
 	options := k8s.NewKubectlOptions("", "", "grafana")
 	err := k8s.RunKubectlContextE(t, t.Context(), options, "get", "helmrelease", "grafana-k8s-monitoring")
 	if err != nil {
-		fmt.Println(err.Error())
 		t.Log("Grafana k8s-monitoring helm chart not installed")
 		return true
 	}
