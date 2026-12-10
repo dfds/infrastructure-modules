@@ -282,10 +282,12 @@ module "eks_heptio" {
   eks_endpoint                = module.eks_cluster.eks_endpoint
   eks_certificate_authority   = module.eks_cluster.eks_certificate_authority
   eks_role_arn                = module.eks_workers.worker_role
-  blaster_configmap_s3_bucket = module.blaster_configmap_bucket.bucket_name
-  blaster_configmap_key       = "configmap_${module.eks_heptio.cluster_name}_blaster.yml"
+  blaster_configmap_s3_bucket = var.blaster_configmap_bucket
+  blaster_configmap_key       = "configmap_${var.eks_cluster_name}_blaster.yml"
   aws_assume_role_arn         = var.aws_assume_role_arn
   eks_k8s_auth_api_version    = var.eks_k8s_auth_api_version
+
+  depends_on = [module.blaster_configmap_bucket]
 }
 
 module "efs_fs" {

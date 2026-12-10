@@ -6,9 +6,9 @@ terraform {
       source  = "hashicorp/aws"
       version = ">= 6.23.0"
     }
-    local = {
-      source  = "hashicorp/local"
-      version = ">= 2.6.0"
+    external = {
+      source  = "hashicorp/external"
+      version = ">= 2.3.0"
     }
     # Required to read legacy state when moving null_resource instances.
     # tflint-ignore: terraform_unused_required_providers

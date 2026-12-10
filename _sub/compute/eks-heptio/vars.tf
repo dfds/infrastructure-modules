@@ -29,7 +29,8 @@ variable "blaster_configmap_key" {
 }
 
 variable "kubeconfig_path" {
-  type = string
+  description = "Legacy kubeconfig path; this module no longer creates a file at this location."
+  type        = string
 }
 
 variable "eks_k8s_auth_api_version" {
