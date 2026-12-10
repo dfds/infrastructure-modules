@@ -13,7 +13,8 @@ output "eks_cluster_subnet_ids" {
 }
 
 output "kubeconfig_path" {
-  value = local.kubeconfig_path
+  description = "Suggested path for a manually generated kubeconfig; the module does not create this file."
+  value       = local.kubeconfig_path
 }
 
 output "eks_openid_connect_provider_url" {
