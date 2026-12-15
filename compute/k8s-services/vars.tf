@@ -194,12 +194,6 @@ variable "fluxcd_tenants" {
   default     = []
 }
 
-variable "fluxcd_source_controller_role_arn" {
-  type        = string
-  default     = ""
-  description = "The ARN of the IAM role for the source controller. Used for IAM roles for service accounts (IRSA). Optional."
-}
-
 # --------------------------------------------------
 # GitOps apps used by Flux CD
 # --------------------------------------------------
@@ -521,40 +515,6 @@ variable "github_arc_runners_resource_memory" {
   type        = string
   description = "Memory request for the runner pods"
   default     = "8Gi"
-}
-
-# --------------------------------------------------
-# Trivy Operator
-# --------------------------------------------------
-
-variable "trivy_operator_deploy" {
-  type        = bool
-  description = "Deploy Trivy Operator helm chart switch"
-  default     = false
-}
-
-variable "trivy_operator_resources_requests_cpu" {
-  type        = string
-  default     = "100m"
-  description = "CPU resources request size"
-}
-
-variable "trivy_operator_resources_requests_memory" {
-  type        = string
-  default     = "1Gi"
-  description = "Memory resources requests size"
-}
-
-variable "trivy_scan_resources_requests_cpu" {
-  type        = string
-  default     = "100m"
-  description = "CPU resources request size"
-}
-
-variable "trivy_scan_resources_requests_memory" {
-  type        = string
-  default     = "512Mi"
-  description = "Memory resources requests size"
 }
 
 # --------------------------------------------------

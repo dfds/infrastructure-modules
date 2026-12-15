@@ -89,7 +89,7 @@ module "lb_controller_flux_manifests" {
 
 module "lb_controller_role" {
   source  = "terraform-aws-modules/iam/aws//modules/iam-role-for-service-accounts"
-  version = "6.6.1"
+  version = "6.8.2"
 
   name                                   = "${var.eks_cluster_name}-lb-controller"
   policy_name                            = "${var.eks_cluster_name}-lb-controller"
@@ -279,7 +279,7 @@ module "cert_manager_flux_manifests" {
 
 module "cert_manager_role" {
   source  = "terraform-aws-modules/iam/aws//modules/iam-role-for-service-accounts"
-  version = "6.6.1"
+  version = "6.8.2"
 
   name                       = "${var.eks_cluster_name}-cert-manager"
   policy_name                = "${var.eks_cluster_name}-cert-manager"
@@ -482,7 +482,6 @@ module "platform_fluxcd" {
   cluster_ca_certificate     = base64decode(data.aws_eks_cluster.eks.certificate_authority[0].data)
   enable_monitoring          = local.grafana_deploy ? true : false
   tenants                    = var.fluxcd_tenants
-  source_controller_role_arn = var.fluxcd_source_controller_role_arn
 
   providers = {
     github = github.fluxcd
@@ -712,30 +711,6 @@ module "github_arc_runners" {
 }
 
 # --------------------------------------------------
-# Trivy Operator
-# --------------------------------------------------
-
-module "trivy_operator" {
-  source                         = "../../_sub/compute/trivy-operator"
-  count                          = var.trivy_operator_deploy ? 1 : 0
-  cluster_name                   = var.eks_cluster_name
-  resources_requests_cpu         = var.trivy_operator_resources_requests_cpu
-  resources_requests_memory      = var.trivy_operator_resources_requests_memory
-  scan_resources_requests_cpu    = var.trivy_scan_resources_requests_cpu
-  scan_resources_requests_memory = var.trivy_scan_resources_requests_memory
-  github_token                   = var.fluxcd_bootstrap_repo_owner_token
-  repo_owner                     = var.fluxcd_bootstrap_repo_owner
-  repo_name                      = var.fluxcd_bootstrap_repo_name
-  repo_branch                    = var.fluxcd_bootstrap_repo_branch
-  gitops_apps_repo_url           = local.fluxcd_apps_repo_url
-  gitops_apps_repo_ref           = local.gitops_apps_repo_ref
-
-  providers = {
-    github = github.fluxcd
-  }
-}
-
-# --------------------------------------------------
 # Falco
 # --------------------------------------------------
 
@@ -821,6 +796,24 @@ module "vertical-pod-autoscaler" {
   repo_branch   = var.fluxcd_bootstrap_repo_branch
   apps_repo_url = local.fluxcd_apps_repo_url
   apps_repo_ref = local.gitops_apps_repo_ref
+
+  providers = {
+    github = github.fluxcd
+  }
+}
+
+# --------------------------------------------------
+# Reloader
+# --------------------------------------------------
+
+module "reloader" {
+  source               = "../../_sub/utility/reloader"
+  cluster_name         = var.eks_cluster_name
+  github_owner         = var.fluxcd_bootstrap_repo_owner
+  repo_name            = var.fluxcd_bootstrap_repo_name
+  repo_branch          = var.fluxcd_bootstrap_repo_branch
+  gitops_apps_repo_url = local.fluxcd_apps_repo_url
+  gitops_apps_repo_ref = local.gitops_apps_repo_ref
 
   providers = {
     github = github.fluxcd
