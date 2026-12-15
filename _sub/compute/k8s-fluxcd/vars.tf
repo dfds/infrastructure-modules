@@ -83,10 +83,8 @@ variable "tenants" {
   }))
   description = "List of tenants' namespaces and repository URLs"
   default     = []
-}
-
-variable "source_controller_role_arn" {
-  type        = string
-  default     = ""
-  description = "The ARN of the IAM role for the source controller. Used for IAM roles for service accounts (IRSA). Optional."
+  validation {
+    condition     = alltrue([for tenant in var.tenants : length(tenant.repositories) <= 1])
+    error_message = "Each tenant can have at most one repository listed due to naming collisions flux related resources. This is a bug in the current implementation."
+  }
 }

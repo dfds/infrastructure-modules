@@ -89,7 +89,7 @@ module "lb_controller_flux_manifests" {
 
 module "lb_controller_role" {
   source  = "terraform-aws-modules/iam/aws//modules/iam-role-for-service-accounts"
-  version = "6.8.0"
+  version = "6.8.2"
 
   name                                   = "${var.eks_cluster_name}-lb-controller"
   policy_name                            = "${var.eks_cluster_name}-lb-controller"
@@ -279,7 +279,7 @@ module "cert_manager_flux_manifests" {
 
 module "cert_manager_role" {
   source  = "terraform-aws-modules/iam/aws//modules/iam-role-for-service-accounts"
-  version = "6.8.0"
+  version = "6.8.2"
 
   name                       = "${var.eks_cluster_name}-cert-manager"
   policy_name                = "${var.eks_cluster_name}-cert-manager"
@@ -482,7 +482,6 @@ module "platform_fluxcd" {
   cluster_ca_certificate     = base64decode(data.aws_eks_cluster.eks.certificate_authority[0].data)
   enable_monitoring          = local.grafana_deploy ? true : false
   tenants                    = var.fluxcd_tenants
-  source_controller_role_arn = var.fluxcd_source_controller_role_arn
 
   providers = {
     github = github.fluxcd
@@ -776,6 +775,24 @@ module "kyverno" {
   source               = "../../_sub/compute/kyverno"
   cluster_name         = var.eks_cluster_name
   repo_owner           = var.fluxcd_bootstrap_repo_owner
+  repo_name            = var.fluxcd_bootstrap_repo_name
+  repo_branch          = var.fluxcd_bootstrap_repo_branch
+  gitops_apps_repo_url = local.fluxcd_apps_repo_url
+  gitops_apps_repo_ref = local.gitops_apps_repo_ref
+
+  providers = {
+    github = github.fluxcd
+  }
+}
+
+# --------------------------------------------------
+# Reloader
+# --------------------------------------------------
+
+module "reloader" {
+  source               = "../../_sub/utility/reloader"
+  cluster_name         = var.eks_cluster_name
+  github_owner         = var.fluxcd_bootstrap_repo_owner
   repo_name            = var.fluxcd_bootstrap_repo_name
   repo_branch          = var.fluxcd_bootstrap_repo_branch
   gitops_apps_repo_url = local.fluxcd_apps_repo_url

@@ -281,7 +281,6 @@ module "eks_heptio" {
   eks_endpoint                = module.eks_cluster.eks_endpoint
   eks_certificate_authority   = module.eks_cluster.eks_certificate_authority
   eks_role_arn                = module.eks_workers.worker_role
-  blaster_configmap_apply     = length(var.blaster_configmap_bucket) >= 1 ? true : false
   blaster_configmap_s3_bucket = module.blaster_configmap_bucket.bucket_name
   blaster_configmap_key       = "configmap_${module.eks_heptio.cluster_name}_blaster.yml"
   aws_assume_role_arn         = var.aws_assume_role_arn
@@ -311,6 +310,10 @@ module "eks_addons" {
   efs_fs_id                        = module.efs_fs.id
   ebs_csi_kms_arn                  = var.eks_addon_awsebscsidriver_kms_arn
   ebs_csi_snapshotter_memory       = var.eks_addon_ebs_csi_snapshotter_memory
+
+  depends_on = [
+    module.eks_managed_workers_node_group
+  ]
 }
 
 module "k8s_priority_class" {
@@ -446,21 +449,11 @@ resource "aws_cloudwatch_metric_alarm" "inactivity" {
 }
 
 # --------------------------------------------------
-# GPU workloads
-# --------------------------------------------------
-
-module "eks_version_endpoint" {
-  count      = var.secure_eks_version_endpoint ? 1 : 0
-  source     = "../../_sub/security/eks-version-endpoint"
-  depends_on = [module.eks_heptio]
-}
-
-# --------------------------------------------------
 # Karpenter prerequisites (not Karpenter itself)
 # --------------------------------------------------
 module "karpenter" {
   source                        = "terraform-aws-modules/eks/aws//modules/karpenter"
-  version                       = "21.24.2"
+  version                       = "21.29.0"
   create                        = true
   cluster_name                  = module.eks_cluster.name
   create_access_entry           = true

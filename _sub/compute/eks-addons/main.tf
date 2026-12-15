@@ -78,6 +78,16 @@ resource "aws_eks_addon" "aws-efs-csi-driver" {
   resolve_conflicts_on_create = "OVERWRITE"
   resolve_conflicts_on_update = "OVERWRITE"
   service_account_role_arn    = aws_iam_role.efs-csi-driver-role.arn
+  configuration_values = jsonencode({
+    node = {
+      updateStrategy = {
+        type = "RollingUpdate"
+        rollingUpdate = {
+          maxUnavailable = "10%"
+        }
+      }
+    }
+  })
 
   depends_on = [
     aws_iam_role_policy_attachment.managed-efs-csi-driver-policy

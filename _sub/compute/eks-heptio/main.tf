@@ -10,7 +10,7 @@ data "aws_s3_objects" "this" {
 }
 
 data "aws_s3_object" "this" {
-  count  = contains(try(data.aws_s3_objects.this[var.blaster_configmap_s3_bucket].keys, []), var.blaster_configmap_key) && var.blaster_configmap_apply ? 1 : 0
+  count  = contains(try(data.aws_s3_objects.this[var.blaster_configmap_s3_bucket].keys, []), var.blaster_configmap_key) ? 1 : 0
   bucket = data.aws_s3_objects.this[var.blaster_configmap_s3_bucket].id
   key    = var.blaster_configmap_key
 }

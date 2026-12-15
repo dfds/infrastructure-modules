@@ -44,7 +44,7 @@ inputs = {
   # --------------------------------------------------
 
   traefik_blue_variant_weight   = 0
-  traefik_green_variant_weight  = 1
+  traefik_green_variant_weight  = 10
 
   # --------------------------------------------------
   # Blaster
@@ -68,7 +68,7 @@ inputs = {
   fluxcd_apps_repo_branch           = "main"
   fluxcd_bootstrap_repo_name        = "platform-manifests-qa"
   fluxcd_bootstrap_repo_branch      = "main"
-  fluxcd_version                    = "v2.7.5"
+  fluxcd_version                    = "v2.9.4"
 
   fluxcd_tenants = []
 
