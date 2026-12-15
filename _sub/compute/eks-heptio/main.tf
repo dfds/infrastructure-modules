@@ -21,4 +21,8 @@ locals {
 
 resource "kubernetes_manifest" "enable-workers-default" {
   manifest = local.blaster_configmap_s3_bucket_object_exists ? yamldecode(data.aws_s3_object.this[0].body) : yamldecode(local.default_auth_cm_template)
+  field_manager {
+    force_conflicts = true
+    name            = "terragrunt"
+  }
 }
