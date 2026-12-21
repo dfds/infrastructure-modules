@@ -139,7 +139,7 @@ locals {
 
 module "source_controller_irsa" {
   source          = "terraform-aws-modules/iam/aws//modules/iam-role-for-service-accounts"
-  version         = "6.6.1"
+  version         = "6.12.0"
   name            = local.role_name
   use_name_prefix = true
   oidc_providers = {
