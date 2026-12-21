@@ -79,6 +79,7 @@ variable "tenants" {
       url    = string
       branch = string
       path   = optional(string, null),
+      provider = optional(string, null)
     }))
   }))
   description = "List of tenants' namespaces and repository URLs"

@@ -7,6 +7,9 @@ metadata:
   namespace: ${namespace}
 spec:
   interval: 1m
+%{ if r.provider != null ~}
+  provider: ${r.provider}
+%{ endif ~}
   url: ${r.url}
   secretRef:
     name: ${r.name}
