@@ -278,7 +278,6 @@ module "blaster_configmap_bucket" {
 module "eks_heptio" {
   source                      = "../../_sub/compute/eks-heptio"
   cluster_name                = var.eks_cluster_name
-  kubeconfig_path             = local.kubeconfig_path
   eks_endpoint                = module.eks_cluster.eks_endpoint
   eks_certificate_authority   = module.eks_cluster.eks_certificate_authority
   eks_role_arn                = module.eks_workers.worker_role
