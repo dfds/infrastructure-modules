@@ -1,0 +1,8 @@
+# create a configmap with the ready file
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: config-generic
+  namespace: default
+data:
+  ready: "ready"
