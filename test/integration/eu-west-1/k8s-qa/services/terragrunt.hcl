@@ -70,16 +70,7 @@ inputs = {
   fluxcd_bootstrap_repo_branch      = "main"
   fluxcd_version                    = "v2.9.4"
 
-  fluxcd_tenants = [  {
-    namespace = "default"
-    repositories = [
-      {
-        url    = "https://github.com/dfds/infrastructure-modules"
-        branch = "main"
-        path   = "test/integration/suite/flux"
-      }
-    ]
-  }]
+  fluxcd_tenants = []
 
   # --------------------------------------------------
   # Atlantis
