@@ -194,8 +194,9 @@ variable "fluxcd_tenants" {
   description = "List of tenants' namespaces and repository URLs"
   default     = []
   validation {
-    condition     = alltrue([for tenant in var.fluxcd_tenants : alltrue([for repo in tenant.repositories : repo.provider == null || contains(["generic", "github"], repo.provider)])])
-    error_message = "provider must either be empty or specified as one of the following: generic or github"
+    condition     = alltrue([for tenant in var.fluxcd_tenants : alltrue([for repo in tenant.repositories : contains(["generic", "github"],
+repo.provider)])])
+    error_message = "provider can only be `generic` or `github`. Omitting provider will default to `generic`."
   }
 }
 
