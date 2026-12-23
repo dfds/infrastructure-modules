@@ -8,8 +8,10 @@ metadata:
 spec:
   interval: 1m
   url: ${r.url}
+%{ if !r.public ~}
   secretRef:
     name: ${r.name}
+%{ endif ~}
   ref:
     branch: ${r.branch}
 ---

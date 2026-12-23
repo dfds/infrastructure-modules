@@ -467,25 +467,33 @@ module "aws_node_service" {
 # --------------------------------------------------
 
 module "platform_fluxcd" {
-  source                     = "../../_sub/compute/k8s-fluxcd"
-  release_tag                = var.fluxcd_version
-  repository_name            = var.fluxcd_bootstrap_repo_name
-  branch                     = var.fluxcd_bootstrap_repo_branch
-  github_owner               = var.fluxcd_bootstrap_repo_owner
-  gitops_apps_repo_url       = local.fluxcd_apps_repo_url
-  gitops_apps_repo_ref       = var.fluxcd_apps_repo_branch
-  gitops_apps_repo_tag       = var.fluxcd_apps_repo_tag
-  cluster_name               = var.eks_cluster_name
-  prune                      = var.fluxcd_prune
-  endpoint                   = data.aws_eks_cluster.eks.endpoint
-  token                      = data.aws_eks_cluster_auth.eks.token
-  cluster_ca_certificate     = base64decode(data.aws_eks_cluster.eks.certificate_authority[0].data)
-  enable_monitoring          = local.grafana_deploy ? true : false
-  tenants                    = var.fluxcd_tenants
+  source                 = "../../_sub/compute/k8s-fluxcd"
+  release_tag            = var.fluxcd_version
+  repository_name        = var.fluxcd_bootstrap_repo_name
+  branch                 = var.fluxcd_bootstrap_repo_branch
+  github_owner           = var.fluxcd_bootstrap_repo_owner
+  gitops_apps_repo_url   = local.fluxcd_apps_repo_url
+  gitops_apps_repo_ref   = var.fluxcd_apps_repo_branch
+  gitops_apps_repo_tag   = var.fluxcd_apps_repo_tag
+  cluster_name           = var.eks_cluster_name
+  prune                  = var.fluxcd_prune
+  endpoint               = data.aws_eks_cluster.eks.endpoint
+  token                  = data.aws_eks_cluster_auth.eks.token
+  cluster_ca_certificate = base64decode(data.aws_eks_cluster.eks.certificate_authority[0].data)
+  enable_monitoring      = local.grafana_deploy ? true : false
+  tenants                = var.fluxcd_tenants
 
   providers = {
     github = github.fluxcd
   }
+}
+
+# Namespace meant for testing a flux tenant
+module "flux_tenant_test_namespace" {
+  count            = data.terraform_remote_state.cluster.outputs.eks_is_sandbox ? 1 : 0
+  source           = "../../_sub/compute/k8s-namespace"
+  name             = "test-flux-tenant" # changing this requires changes to the test suite
+  namespace_labels = { "pod-security.kubernetes.io/audit" = "baseline", "pod-security.kubernetes.io/enforce" = "privileged" }
 }
 
 # --------------------------------------------------
