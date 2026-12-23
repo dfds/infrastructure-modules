@@ -188,7 +188,7 @@ variable "fluxcd_tenants" {
       url    = string
       branch = string
       path   = optional(string, null),
-      provider = optional(string, null),
+      provider = optional(string, "generic"),
     }))
   }))
   description = "List of tenants' namespaces and repository URLs"
