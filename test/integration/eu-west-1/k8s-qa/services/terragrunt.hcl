@@ -78,6 +78,7 @@ inputs = {
           url = "https://github.com/dfds/infrastructure-modules"
           path = "test/integration/suite/flux-tenant"
           branch = "add/simple-flux-tenant-test"
+          public = true
         }
       ]
     }
