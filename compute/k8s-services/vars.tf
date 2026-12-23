@@ -188,10 +188,16 @@ variable "fluxcd_tenants" {
       url    = string
       branch = string
       path   = optional(string, null),
+      provider = optional(string, "generic"),
     }))
   }))
   description = "List of tenants' namespaces and repository URLs"
   default     = []
+  validation {
+    condition     = alltrue([for tenant in var.fluxcd_tenants : alltrue([for repo in tenant.repositories : contains(["generic", "github"],
+repo.provider)])])
+    error_message = "provider can only be `generic` or `github`. Omitting provider will default to `generic`."
+  }
 }
 
 # --------------------------------------------------
