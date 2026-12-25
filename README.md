@@ -61,7 +61,7 @@ aws ssm get-parameter --name /aws/service/eks/optimized-ami/$EKS_CLUSTER_VERSION
 
 Branch protection is not enabled on this repo. Instead we rely on release tags to ensure we do not commit straight to production.
 
-Release tags are created automatically when merging to master branch. The release tag is calculated based on labels (release:najor, release:minor, release:patch or norelease). The norelease label is used when updating test cases or the QA environment, but not when updating the modules.
+Release tags are created automatically when merging to master branch. The release tag is calculated based on labels (release:major, release:minor, release:patch or norelease). The norelease label is used when updating test cases or the QA environment, but not when updating the modules.
 
 ### Pre-Commit Hooks (Optional)
 

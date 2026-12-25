@@ -1,6 +1,6 @@
 ## Required permissions
 
-This module require permissions as specified in the following IAM policy document:
+This module requires permissions as specified in the following IAM policy document:
 
 ```json
 {
